@@ -883,6 +883,22 @@ oder `ctx.popup.open()` (nur wenn EveryApp im Vordergrund ist).
 (pro Event gedrosselt, Standard 300 ms; beim Schließen `event: "close"`).
 Zurück ans Popup: `ctx.popup.send(popupId, { key: value })` (wird gespeichert und live angezeigt), `ctx.popup.close(id)`, `ctx.popup.state(id)`.
 
+### 🔒 Auf dem Sperrbildschirm: `allowLocked: true` (braucht nächsten Build)
+
+Standardmäßig verlangt eine Kachel bei gesperrtem Handy erst das Entsperren. Mit `allowLocked: true` an der Kachel
+(oder in der Popup-Spec) läuft die Aktion direkt bzw. das Popup erscheint **über** dem Sperrbildschirm:
+
+```js
+ui: [tile({ label: "Decke", icon: "lightbulb", allowLocked: true, popup: { id: "decke", html: "…" } })]
+```
+
+- **Opt-in, aus per Default.** Zusätzlich fragt EveryApp **einmal pro Mini-App** per Dialog nach („Auf dem Sperrbildschirm erlauben?“). Erst nach „Erlauben“ wirkt `allowLocked` – eine Mini-App kann sich die Freigabe nicht selbst geben. Wird der Dialog abgelehnt, bleibt es beim Entsperren.
+- Über der Sperre zeigt das Popup **nur seine eigenen Buttons/Slider**: keine Navigation zu anderen Seiten, die App selbst öffnet sich nie.
+- Kacheln mit `menu` (Auswahlmenü) verlangen immer Entsperren.
+- Makro + `ctx.http` laufen im Hintergrund auch gesperrt (nach dem ersten Entsperren seit dem Neustart).
+- Nur für harmlose Aktionen nutzen (Licht, Musik) – **nicht** für Türen, Alarmanlagen o. Ä.
+- Diagnose: Im Debug-Log stehen `NATIV`-Zeilen wie `Kachel 1 (Decke) gesperrt=true … allowLocked=true freigegeben=false -> unlockAndRun`.
+
 **Komponenten-Bibliothek `popupKit({ title?, accent?, css?, items })`** liefert fertiges HTML:
 - `{ type: "colorWheel", id, size?: 220 }` → Wert `{h: 0–360, s: 0–1000, v}` (Tuya colour_data_v2-Skala)
 - `{ type: "slider", id, label?, min?, max?, step?, unit? }` → Zahl

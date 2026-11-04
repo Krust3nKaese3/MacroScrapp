@@ -2,7 +2,7 @@ macro({
   id: "popup-decke",
   name: "Deckenlicht Popup",
   secrets: [{ key: "TUYA_CLIENT_ID", label: "Tuya Client ID / Access ID" }, { key: "TUYA_SECRET", label: "Tuya Access Secret", hint: "iot.tuya.com → Projekt → Overview" }, { key: "TUYA_DEVICE_ID", label: "Decke Geräte-ID" }],
-  ui: [tile({ label: "Decke", icon: "lightbulb", popup: {
+  ui: [tile({ label: "Decke", icon: "lightbulb", allowLocked: true, popup: {
     id: "decke",
     title: "Deckenlicht",
     throttleMs: 300,
